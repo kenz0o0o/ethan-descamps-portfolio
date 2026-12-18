@@ -212,3 +212,54 @@ body:has(.study-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.study) { scroll-behavior: auto; }
 }
+
+/* Dated build photos share the case study’s full-size viewer. */
+.study .build-timeline:has(.timeline-photo) { grid-template-columns: minmax(0,.86fr) minmax(0,1.55fr); }
+.timeline-photo { margin-top: .5rem; }
+.timeline-photo img { height: auto; }
+.build-photos { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
+.build-photos .study-text { gap: .5rem; }
+.build-photos h2 { margin-bottom: 0; }
+.photo-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.photo-filters button { background: transparent; font: 600 .95rem var(--font-sans); color: var(--ink); padding: .65rem 1rem; border: 1px solid #aabfcf; min-height: 44px; cursor: pointer; }
+.photo-filters button:hover { background: #e1ecf3; }
+.photo-filters button[aria-pressed="true"] { color: white; background: var(--ink); border-color: var(--ink); }
+.photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2rem clamp(1rem,1.6vw,1.6rem); }
+.photo-grid figure { min-width: 0; }
+.photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+.photo-grid .study-picture:has(img[width="1920"]) img { object-position: 58% 50%; }
+.photo-grid .study-picture[href$="sensor-bench.webp"] img { object-position: 56% 50%; }
+.photo-grid :is([href$="innovation-slide.webp"],[href$="autodesk-slide.webp"],[href$="calibration-screen.webp"]) img { aspect-ratio: 4/3; object-fit: contain; }
+.photo-grid .study-picture { overflow: hidden; }
+.photo-grid .study-picture:hover img { filter: brightness(.92); }
+.study :is(.photo-grid, .timeline-photo) figcaption .study-label { display: block; font-size: .75rem; margin-bottom: .25rem; }
+.study-viewer form { display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
+.study-viewer form > button { margin-left: auto; }
+.viewer-nav:not([hidden]) { display: inline-flex; gap: .75rem; align-items: center; }
+.viewer-nav button { min-width: 44px; min-height: 44px; padding: .5rem; }
+.viewer-position { font: 500 .85rem var(--font-mono); }
+.study-viewer button:hover { background: #315878; }
+.study-viewer > div p { max-width: 64ch; }
+.study-viewer > div a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1220px) {
+  .study-nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 1.85rem; }
+  .build-timeline li a { grid-template-columns: 6.2rem 1fr; gap: .3rem 1rem; }
+  .build-timeline li span:last-child { grid-column: 2; }
+  .photo-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .study .build-timeline:has(.timeline-photo) { grid-template-columns: minmax(0,1fr); }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .photo-filters button { font-size: .9rem; padding: .55rem .85rem; }
+}
+@media (max-width: 520px) {
+  .build-photos { gap: 1.3rem; }
+  .photo-filters { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .35rem; }
+  .photo-filters button { font-size: clamp(.74rem,3.2vw,.9rem); padding: .5rem .1rem; }
+  .photo-grid { gap: 1.5rem .85rem; }
+  .photo-grid figcaption { font-size: .85rem; }
+  .study-viewer { max-width: 96vw; padding: .75rem; }
+  .study-viewer img { max-height: 59dvh; }
+  .viewer-nav:not([hidden]) { gap: .4rem; }
+  .study-viewer > div { font-size: .9rem; }
+}

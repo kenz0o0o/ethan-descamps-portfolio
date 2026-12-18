@@ -26,5 +26,7 @@ No build step is required. The entry point is `index.html`.
 
 The first record in `project.js` contains the timeline, chapters, report, parts costs and video settings. Its files live in `site-media/pill-dispenser/`. The demo’s chapter times are seconds from the start. Keep the English captions in sync when replacing the video. The cost columns use cents and add up automatically. The two-page parts list comes from pages 5–6 of the final report.
 
+For build photos, save a full image and a smaller preview in the same folder, such as `workbench.webp` and `workbench-small.webp`. Add `workbench`, a caption, the full width and height, and the date to the matching `documentation.groups` list. Add its name to `documentation.highlights` to feature it. `timelinePhoto` controls the image beside the timeline.
+
 The simple local Python server plays the video from the beginning. To test chapter jumps, use a server with HTTP range support, such as GitHub Pages.
 

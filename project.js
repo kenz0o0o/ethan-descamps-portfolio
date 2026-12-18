@@ -39,9 +39,51 @@ window.PROJECTS = {
         ['Fasteners', 'M3 screw and insert kit', 1398, 0]
       ]
     },
+    // Documentation images use [filename stem, caption, width, height, date].
+    timelinePhoto: ['open-enclosure', 'Checking the wiring with one feed head mounted and the controller still outside the enclosure.', 1920, 1440, 'Dec 5'],
+    documentation: {
+      title: 'Build photos',
+      highlights: ['bench-portrait', 'sensor-bench', 'motor-plug', 'showcase-group'],
+      groups: [
+        {
+          name: 'Prototypes',
+          photos: [
+            ['canister-samples', 'An early printed canister beside the samples we used to test the wheel.', 1440, 1920, 'Nov 16'],
+            ['canister-window', 'A side opening exposed the shaft and the underside of the feed wheel.', 1440, 1920, 'Nov 16'],
+            ['single-drive', 'One canister, a display and a breadboard laid out for testing.', 1920, 1440, 'Nov 19']
+          ]
+        },
+        {
+          name: 'Bench tests',
+          photos: [
+            ['bench-portrait', 'At the electronics bench with an early breadboard assembly.', 1440, 1920, 'Nov 20'],
+            ['sensor-bench', 'At the bench with the display, load cell and controllers laid out before assembly.', 1920, 1440, 'Nov 22'],
+            ['tray-mount', 'The pickup tray mounted over the load cell in the blue base.', 1440, 1920, 'Nov 24'],
+            ['calibration-screen', 'The calibration screen waiting for a stable reading from the tray.', 1920, 1440, 'Nov 24']
+          ]
+        },
+        {
+          name: 'Assembly',
+          photos: [
+            ['two-boards', 'Two breadboards side by side through the access window.', 1440, 1920, 'Dec 2'],
+            ['motor-plug', 'A six-wire motor lead and its connector, one day before the false jam.', 1440, 1920, 'Dec 5'],
+            ['last-assembly', 'All three canisters in place for the last round of bench checks.', 1440, 1920, 'Dec 6']
+          ]
+        },
+        {
+          name: 'Showcase',
+          photos: [
+            ['showcase-group', 'Our group with the dispenser as Team 19 appeared on the awards screen.', 1440, 1920, 'Dec 7'],
+            ['innovation-slide', 'The judges named Team 19 the Design Innovation winner.', 1920, 1440, 'Dec 7'],
+            ['autodesk-slide', 'Team 19 appeared again for Autodesk AI Integration.', 1920, 1440, 'Dec 7']
+          ]
+        }
+      ]
+    },
     timeline: [
       ['Sep–Oct', 'Early concepts', 'Compared a rotating selector with independent feed wheels.', 'concept'],
       ['Nov 8', 'Hand tests', 'Found capsules catching under the cover and tablets sharing a pocket.', 'mechanism'],
+      ['Nov 16–24', 'First assembly', 'Built a single canister and wired the display and load cell on the bench.', 'photos'],
       ['Nov 25', 'Powered trials', 'Tested forward steps and short reversals on the first motor.', 'drive'],
       ['Dec 1–5', 'Integration', 'Switched to optical counting and wired all three motors.', 'sensing'],
       ['Dec 6', 'False jam', 'Traced a missing encoder signal to the motor connector.', 'electronics'],
@@ -521,9 +563,36 @@ function renderChapters(project) {
         <figcaption>English captions available. <a href="${media}${demo.file}" target="_blank" rel="noopener">Open the full video</a></figcaption>
       </figure>
     </section>` : '';
+  const { documentation, timelinePhoto } = project;
+  const datedPhotos = entries => entries.map(([file, caption, width, height, date]) => `
+    <figure>
+      <a class="study-picture" href="${media}${file}.webp" aria-label="Enlarge image. ${date}. ${caption}">
+        <img src="${media}${file}-small.webp" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${caption}">
+      </a>
+      <figcaption><span class="study-label">${date}</span>${caption}</figcaption>
+    </figure>`).join('');
+  const allPhotos = documentation?.groups.flatMap(group => group.photos) || [];
+  const photoFilters = documentation ? [
+    { name: 'Highlights', photos: documentation.highlights.map(file => allPhotos.find(item => item[0] === file)) },
+    ...documentation.groups,
+    { name: `All photos (${allPhotos.length})`, photos: allPhotos }
+  ] : [];
+  const photoSection = documentation ? `
+    <section class="study-section build-photos" id="photos" aria-labelledby="photos-title">
+      <div class="study-text">
+        <p class="study-label">Project documentation</p>
+        <h2 id="photos-title">${documentation.title}</h2>
+      </div>
+      <div class="photo-filters" role="group" aria-label="Filter build photos">
+        ${photoFilters.map(({name}, index) => `<button type="button" aria-pressed="${index === 0}" aria-controls="build-photo-grid">${name}</button>`).join('')}
+      </div>
+      <div id="build-photo-grid" class="photo-grid" aria-live="polite">${datedPhotos(photoFilters[0].photos)}</div>
+    </section>` : '';
   const timelineSection = timeline ? `
     <section class="study-section build-timeline" id="timeline" aria-labelledby="timeline-title">
-      <div class="study-text"><p class="study-label">${project.year}</p><h2 id="timeline-title">Build timeline</h2></div>
+      <div class="study-text"><p class="study-label">${project.year}</p><h2 id="timeline-title">Build timeline</h2>
+        ${timelinePhoto ? `<div class="timeline-photo">${datedPhotos([timelinePhoto])}</div>` : ''}
+      </div>
       <ol>${timeline.map(([date, name, summary, target]) => `
         <li><a href="#${target}"><span class="study-label">${date}</span><strong>${name}</strong><span>${summary}</span></a></li>`).join('')}
       </ol>
@@ -607,12 +676,14 @@ function renderChapters(project) {
         ${demo ? '<a href="#demo">Demo</a>' : ''}
         ${timeline ? '<a href="#timeline">Timeline</a>' : ''}
         ${project.chapters.map(chapter => `<a href="#${chapter.id}">${chapter.nav || chapter.label}</a>`).join('')}
-        ${bill ? '<a href="#materials">Bill of materials</a>' : ''}
+        ${documentation ? '<a href="#photos">Photos</a>' : ''}
+        ${bill ? '<a href="#materials">Parts list</a>' : ''}
         <a href="#showcase">Showcase</a>
       </nav>
       ${demoSection}
       ${timelineSection}
       ${project.chapters.map(chapterSection).join('')}
+      ${photoSection}
       ${costSection}
       <section id="showcase" class="study-showcase">
         <div class="study-section">
@@ -636,7 +707,14 @@ function renderChapters(project) {
       <span>Next project</span> <strong>${window.PROJECTS[project.next].title}</strong>
     </a>
     <dialog class="study-viewer" aria-label="Enlarged project image">
-      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      <form method="dialog">
+        <span class="viewer-nav" hidden>
+          <button type="button" data-step="-1" aria-label="Previous image">←</button>
+          <span class="viewer-position" aria-live="polite"></span>
+          <button type="button" data-step="1" aria-label="Next image">→</button>
+        </span>
+        <button type="submit" autofocus>Close</button>
+      </form>
       <img alt="">
       <div><p></p><a target="_blank" rel="noopener">Open full size</a></div>
     </dialog>`;
@@ -661,21 +739,48 @@ function renderChapters(project) {
       });
     }
   }
+  const filters = Array.from(root.querySelectorAll('.photo-filters button'));
+  const grid = root.querySelector('.photo-grid');
+  filters.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      for (const choice of filters) choice.setAttribute('aria-pressed', String(button === choice));
+      grid.innerHTML = datedPhotos(photoFilters[index].photos);
+    });
+  });
+
   const viewer = root.querySelector('.study-viewer');
   if (typeof viewer.showModal !== 'function') return;
+  const image = viewer.querySelector('img');
+  const navigation = viewer.querySelector('.viewer-nav');
+  let sequence = [];
+  let position = 0;
+  function displayPhoto(index) {
+    position = (index + sequence.length) % sequence.length;
+    const link = sequence[position];
+    image.alt = link.querySelector('img').alt;
+    image.src = link.href;
+    viewer.querySelector('p').textContent = image.alt;
+    viewer.querySelector('a').href = link.href;
+    navigation.hidden = sequence.length < 2;
+    navigation.querySelector('.viewer-position').textContent = `${position + 1} / ${sequence.length}`;
+  }
   root.addEventListener('click', event => {
     const link = event.target.closest('.study-picture');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const image = viewer.querySelector('img');
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
-    viewer.querySelector('p').textContent = image.alt;
-    viewer.querySelector('a').href = link.href;
+    const group = link.closest('.photo-grid, .study-figures');
+    sequence = group ? [...group.querySelectorAll('.study-picture')] : [link];
+    displayPhoto(sequence.indexOf(link));
     viewer.showModal();
   });
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
+    if (event.target.dataset.step) displayPhoto(position + Number(event.target.dataset.step));
+  });
+  viewer.addEventListener('keydown', event => {
+    if (sequence.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    displayPhoto(position + (event.key === 'ArrowRight' ? 1 : -1));
   });
 }
 const emphasizeOutcome=(text,highlights=[])=>highlights.reduce((result,phrase)=>result.replace(phrase,`<strong>${phrase}</strong>`),text);
