@@ -1,6 +1,96 @@
 /* SINGLE SOURCE OF TRUTH — edit or add projects here only. See README.md. */
 window.SITE = { landingImage: 'Jacobs Hall of Innovation/ethan/QK4A8929.JPG' };
 window.PROJECTS = {
+  'automatic-pill-dispenser': {
+    title: 'Automatic Pill Dispenser',
+    tag: 'UC Berkeley · ME 102B · Fall 2026',
+    short: 'Our team built a countertop prototype that dispenses pills from three canisters on a schedule. An infrared beam counts drops at the outlet.',
+    year: 'Fall 2026',
+    role: 'Canister design, ESP32 integration and bench testing',
+    tools: 'Onshape · 3D printing · Arduino · Dual ESP32 controllers',
+    team: 'Team 19',
+    collaborators: 'Adrita Chakraborty, Ramon Avila, Brayan Morataya Solares, Ethan Descamps and Caroline Johnson',
+    status: 'Showcased at UC Berkeley',
+    isDraft: false,
+    hero: '../site-media/pill-dispenser/prototype.webp',
+    imageAlt: 'Three black canisters on the pink prototype above the display and collection bowl',
+    cardDetails: ['controls', 'feed-heads'],
+    introduction: 'A motor can turn without a pill falling. Sometimes two fall at once. For Berkeley’s Mechatronics Design course, our team built a dispenser that checks for each drop at the funnel.',
+    contribution: 'I helped design the canister and feed mechanism, wired the infrared sensor and tested the two ESP32 boards together. I also traced a recurring jam warning to a faulty encoder connection.',
+    awards: ['Design Innovation Award', 'Autodesk AI Integration Award'],
+    courseUrl: 'https://edg.berkeley.edu/course/me102b/',
+    chapters: [
+      {
+        id: 'concept', label: 'Early design', title: 'Six compartments and a rotating gate',
+        paragraphs: [
+          'We wanted someone who takes several vitamins at different times to be able to fill the dispenser in bulk and set a schedule for each type. Our first sketch put six compartments above a single rotating plate. A gate beneath the plate would release one piece into a tray.',
+          'The tricky part was separating one piece from the pile. We moved to individual feed wheels so we could change the pocket shape and rotation for each canister. The showcase prototype had three independently driven canisters feeding one funnel.'
+        ],
+        figures: [
+          ['sketch', 'Our first sketch split storage, selection and release into three layers.', 582, 672],
+          ['rotary-concept', 'The October CAD concept used a single selector under six compartments.', 410, 592]
+        ]
+      },
+      {
+        id: 'mechanism', label: 'Mechanical design', title: 'A capsule could jam where two tablets fit',
+        paragraphs: [
+          'In hand tests, a long capsule could lie across a slot and catch on the cover. Two smaller tablets could fit in that same opening.',
+          'I tried a brush to sweep excess pieces away from the cover. We also compared round holes, open notches and elongated slots. For a 21.75 mm capsule, we modeled a 22.75 mm slot. Tilting the disc 50° let loose pieces fall back as a filled pocket rose.',
+          'A pair of identical 14-tooth gears put the motor below the shaft, leaving the chute clear. We tested different rotation angles and settled on 30° increments for the showcase. Even then, one move could release two pieces or none at all.'
+        ],
+        layout: 'stack',
+        figures: [
+          ['wheel-test', 'Looking into the first slotted wheel during our November hand test.', 1492, 422],
+          ['disc-variants', 'Three pocket geometries on 60 mm discs for different tablet and capsule shapes.', 1900, 656],
+          ['exploded-drive', 'The 1:1 drive, two flanged bearings and the shaft that carries the disc.', 1900, 805]
+        ]
+      },
+      {
+        id: 'electronics', label: 'Circuit debugging', title: 'The wheel turned. The screen said JAM.',
+        paragraphs: [
+          'One ESP32 ran the display, clock and sensors. The other drove the three motors and read their encoders. Each motor added six leads. With two breadboards inside the base, tracing a single signal was one of the hardest parts of the build.',
+          'I could see the third wheel turning, but its encoder reported zero counts. I swapped the connections for motors two and three. The fault followed the motor to the other channel. I replaced the connector, and the encoder signal came back. We kept the stall protection in place.',
+          'I used AI to help interpret the fault logs and plan the electrical checks. A wire-by-wire diagram let me match each signal to a breadboard position and test those ideas on the hardware.'
+        ],
+        figures: [
+          ['electronics', 'Inside the base, with the deck lifted to trace the motor leads.', 1005, 1340],
+          ['wiring', 'The wiring map we used to follow individual signals across both boards.', 3038, 3600]
+        ]
+      },
+      {
+        id: 'sensing', label: 'Sensor testing', title: 'Counting at the funnel',
+        paragraphs: [
+          'We planned to weigh each drop. Our first load cell failed and the replacement drifted. In two bench tests, the same 5.30 g reference registered 8.83 g and 7.94 g. We couldn’t trust that reading to distinguish a single tablet from an empty bowl.',
+          'We made our backup infrared beam the primary counter. I wired the sensor across the shared outlet and worked on lowering the beam so smaller pieces would cross it. We kept the load cell for detecting changes in bowl weight and triggering pickup reminders.'
+        ],
+        layout: 'stack',
+        figures: [
+          ['sensor', 'The emitter and receiver face each other across the narrowest part of the funnel.', 1950, 1084]
+        ]
+      },
+      {
+        id: 'testing', label: 'System integration', title: 'One motor at a time',
+        paragraphs: [
+          'Using the dial and two buttons, a user can set the days, time and quantity for each canister or dispense on demand. We ran the motors in sequence so the controller could associate each beam crossing with the active canister.',
+          'After each move, the controller waits two seconds for a drop. It limits retries after a miss and stops if it counts an extra piece. We saw two distinct crossings in one powered move. Pieces that travel together can still look like a single drop.',
+          'All 568 simulated software checks passed across the firmware versions. On the bench we verified individual drops and fault responses. We didn’t measure a full-canister success rate. My next test would compare the count in the bowl with the sensor count at three fill levels for each shape.'
+        ],
+        figures: [
+          ['feed-heads', 'With two hoppers removed, the samples are visible in the wheel pockets.', 990, 1320],
+          ['bench', 'The clock, controls and collection bowl on our assembled prototype.', 990, 1320]
+        ]
+      }
+    ],
+    showcase: {
+      label: 'December 7, 2026 · Jacobs Hall',
+      title: 'Two awards at Berkeley’s Inventor’s Open House',
+      text: 'Our five-person team demonstrated the three-canister prototype alongside 24 other teams at the ME 102B showcase. Team 19 won two awards for the design and our use of AI during development.',
+      images: [
+        ['showcase', 'Our dispenser on the demonstration table at Jacobs Hall.', 1163, 1550],
+        ['team-19', 'Team 19 at the awards presentation. Photo courtesy of UC Berkeley’s Embodied Dexterity Group.', 1275, 1700, 'https://edg.berkeley.edu/course/me102b/20261207_1726190/']
+      ]
+    }
+  },
   'cat-feeder':{title:'Automatic Cat Feeder',short:'An electromechanical product concept combining an enclosure, dispensing mechanism, and iterative hardware development.',tag:'MECHATRONICS · PRODUCT DESIGN',year:'Fall 2024',role:'[Confirm individual or team role]',tools:'CAD · Electronics · Prototyping · Testing',hero:'../Cat Feeder/Cat Feeder Transparent.png',imageAlt:'CAD rendering of automatic cat feeder',imageFit:'contain',problem:'[Describe the user need, portioning requirements, and system constraints.]',process:'The supplied render and build photos indicate substantial mechanical and mechatronic iteration. Add the verified mechanism, control architecture, and test sequence here.',decisions:['[Add the selected dispensing approach and why.]','[Add enclosure and electronics integration decisions.]','[Add the most important prototype change.]'],outcome:'[Add dispensing accuracy, portion range, control method, test count, and final status.]',gallery:[['../Cat Feeder/Cat Feeder Transparent.png','Product CAD / presentation rendering.']],next:'design-innovation-22'},
   'design-innovation-22':{title:'Design Innovation 22',short:'Three course projects exploring mechatronics, sound-making mechanisms, and kinetic form through iterative prototypes.',tag:'COURSEWORK · DESIGN · PROTOTYPING',year:'[Add term and year]',role:'[Confirm role and collaborators]',tools:'[Add shared course tools, materials, and methods]',hero:'../site-media/IMG_5006.HEIC.png',imageAlt:'Design Innovation 22 Bluetooth Car prototype',problem:'[Describe the Design Innovation 22 course context and overall learning objective.]',process:'The course materials document three distinct builds. Each subproject below preserves its own prompt, process, and media while remaining part of this single course-level case study.',decisions:['[Add the course-wide design approach.]','[Add how critique or testing shaped the work.]','[Add a cross-project learning.]'],outcome:'[Add course outcome, final presentation context, and key skills developed.]',gallery:[],subprojects:[{title:'Bluetooth Car',summary:'A vehicle prototype documented through hands-on assembly and testing.',image:'../site-media/IMG_5037.HEIC.png',details:'[Add the prompt, control system, mechanical architecture, test results, and your role.]'},{title:'Helix Sound Machine',summary:'A sound-making mechanism documented through a sequence of design and presentation images.',image:'../DI 22/Helix Sound Machine/Screenshot 2025-07-04 at 2.18.03 PM.png',details:'[Add the intended interaction, sound-production method, materials, iterations, and outcome.]'},{title:'Kinetic Origami',summary:'A mechanism study exploring folded surfaces and controlled motion.',image:'../DI 22/Kinetic Origami JPGs /IMG_5773.jpg',details:'[Add the prompt, folding principle, actuation, cycle reliability, and final result.]'}],next:'formula-electric'},
   'formula-electric':{title:'Formula Electric at Berkeley',short:'Structural and aerodynamic analysis documented across simulation, iteration, and fabrication.',tag:'FEA · CFD · OPTIMIZATION',year:'[Add term and year]',role:'[Confirm subteam and role]',tools:'FEA · CFD · CAD · Fabrication',hero:'../FEB/feb photos 2/car 3d sim.png',imageAlt:'Race-car aerodynamic simulation',problem:'[Describe the assigned component, requirements, load cases, and performance target.]',process:'The supplied work shows topology optimization and finite-element studies alongside 2D/3D airflow simulations and fabrication photos.',decisions:['Applied a factor-of-safety constraint during structural exploration.','Used topology studies to identify efficient load paths.','Compared aerodynamic behavior across geometry iterations.'],outcome:'[Add validated mass reduction, factor of safety, drag/downforce change, and final component status.]',gallery:[['../FEB/Screenshot 2025-03-03 at 12.40.48 PM.png','Structural simulation used to assess the design.'],['../FEB/feb photos/IMG_8732_2.jpg','Fabricated race-car component—confirm exact part.']],next:'jacobs-hall'},
@@ -12,15 +102,20 @@ window.PROJECTS = {
 };
 
 window.PROJECTS['abbott-internship'].title='Abbott CRM Internship';
-window.PROJECTS['abbott-internship'].next='university-bologna';
-window.PROJECTS['university-bologna'].next='pankl-internship';
-window.PROJECTS['pankl-internship'].next='jacobs-hall';
-window.PROJECTS['jacobs-hall'].next='design-innovation-22';
-window.PROJECTS['design-innovation-22'].next='formula-electric';
-window.PROJECTS['formula-electric'].next='cat-feeder';
-window.PROJECTS['cat-feeder'].next='hope';
-window.PROJECTS.hope.next='abbott-internship';
-window.PROJECTS=Object.fromEntries(['abbott-internship','university-bologna','pankl-internship','jacobs-hall','design-innovation-22','formula-electric','cat-feeder','hope'].map(key=>[key,window.PROJECTS[key]]));
+// This order drives the project index, cards and circular “Next project” links.
+const projectOrder = [
+  'automatic-pill-dispenser', 'abbott-internship', 'university-bologna',
+  'pankl-internship', 'jacobs-hall', 'design-innovation-22',
+  'formula-electric', 'cat-feeder', 'hope'
+];
+for (const slug of Object.keys(window.PROJECTS)) {
+  if (!projectOrder.includes(slug)) projectOrder.push(slug);
+}
+window.PROJECTS = Object.fromEntries(projectOrder.map((slug, index) => {
+  const project = window.PROJECTS[slug];
+  project.next = projectOrder[(index + 1) % projectOrder.length];
+  return [slug, project];
+}));
 window.PROJECTS['abbott-internship'].year='January–May 2026';
 window.PROJECTS['university-bologna'].year='Fall 2025';
 window.PROJECTS['university-bologna'].role='Virtual Vehicle Design Student';
@@ -267,10 +362,108 @@ window.PROJECTS['formula-electric'].outcomeHighlights=['2.2 factor of safety at 
 window.PROJECTS['cat-feeder'].outcomeHighlights=['functioning physical prototype'];
 window.PROJECTS.hope.outcomeHighlights=['final operation was not confirmed','important lesson in component sourcing, design-tool handoff, assembly planning'];
 
-const key=new URLSearchParams(location.search).get('project'),p=window.PROJECTS[key],root=document.querySelector('#case');
+const key = new URLSearchParams(location.search).get('project');
+const p = Object.hasOwn(window.PROJECTS, key) ? window.PROJECTS[key] : null;
+const root = document.querySelector('#case');
+
+// Chapter-based case studies share the portfolio route and next-project order.
+function renderChapters(project) {
+  const media = project.hero.slice(0, project.hero.lastIndexOf('/') + 1);
+  const result = project.showcase;
+  const awardList = project.awards.map(award => `<li>${award}</li>`).join('');
+  const pictures = (entries) => entries.map(([file, caption, width, height, source]) => {
+    const url = media + file + '.webp';
+    const credit = source ? ` <a href="${source}">Photo source</a>` : '';
+    return `<figure>
+      <a class="study-picture picture-${file}" href="${url}" aria-label="Enlarge image. ${caption}">
+        <img src="${url}" width="${width}" height="${height}" loading="lazy" alt="${caption}">
+      </a>
+      <figcaption>${caption}${credit}</figcaption>
+    </figure>`;
+  }).join('');
+
+  document.title = project.title + ' — Ethan Descamps';
+  document.querySelector('meta[name="description"]').content = project.short;
+  root.classList.add('study');
+  root.innerHTML = `
+    <article>
+      <header class="study-lead">
+        <div class="study-heading">
+          <a class="study-back" href="../index.html#work">All projects</a>
+          <p class="study-label">${project.tag}</p>
+          <h1>${project.title}</h1>
+          <p class="study-intro">${project.introduction}</p>
+          <p class="study-role">${project.contribution}</p>
+          <a class="study-recognition" href="#showcase">
+            <span class="study-label">${project.team} · Showcase awards</span>
+            <ul>${awardList}</ul>
+          </a>
+        </div>
+        <figure class="study-portrait">
+          <img src="${project.hero}" alt="${project.imageAlt}" width="1200" height="1600" fetchpriority="high">
+        </figure>
+      </header>
+      <nav class="study-nav" aria-label="Case study sections">
+        ${project.chapters.map(chapter => `<a href="#${chapter.id}">${chapter.label}</a>`).join('')}
+        <a href="#showcase">Showcase</a>
+      </nav>
+      ${project.chapters.map(chapter => `
+        <section class="study-section" id="${chapter.id}">
+          <div class="study-text">
+            <p class="study-label">${chapter.label}</p>
+            <h2>${chapter.title}</h2>
+            ${chapter.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
+          </div>
+          <div class="study-figures ${chapter.layout || 'pair'}">${pictures(chapter.figures)}</div>
+        </section>`).join('')}
+      <section id="showcase" class="study-showcase">
+        <div class="study-section">
+          <div class="study-text">
+            <p class="study-label">${result.label}</p>
+            <h2>${result.title}</h2>
+            <p>${result.text}</p>
+            <ul>${awardList}</ul>
+            <a class="study-source" href="${project.courseUrl}">View UC Berkeley’s ME 102B award listing</a>
+          </div>
+          <div class="study-figures pair">${pictures(result.images)}</div>
+          <dl class="study-credits">
+            <div><dt>${project.team}</dt><dd>${project.collaborators}</dd></div>
+            <div><dt>My role</dt><dd>${project.role}</dd></div>
+            <div><dt>Tools</dt><dd>${project.tools}</dd></div>
+          </dl>
+        </div>
+      </section>
+    </article>
+    <a class="next-project" href="?project=${project.next}">
+      <span>Next project</span> <strong>${window.PROJECTS[project.next].title}</strong>
+    </a>
+    <dialog class="study-viewer" aria-label="Enlarged project image">
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      <img alt="">
+      <div><p></p><a target="_blank" rel="noopener">Open full size</a></div>
+    </dialog>`;
+  const viewer = root.querySelector('.study-viewer');
+  if (typeof viewer.showModal !== 'function') return;
+  root.addEventListener('click', event => {
+    const link = event.target.closest('.study-picture');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const image = viewer.querySelector('img');
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+    viewer.querySelector('p').textContent = image.alt;
+    viewer.querySelector('a').href = link.href;
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
 const emphasizeOutcome=(text,highlights=[])=>highlights.reduce((result,phrase)=>result.replace(phrase,`<strong>${phrase}</strong>`),text);
-if(root&&p){document.title=`${p.title} — Ethan Descamps`;const lead=p.hero?`<img class="${p.imageFit==='contain'?'contain-media':(p.imageFit||'')}" src="${p.hero}" alt="${p.imageAlt||p.title}">`:`<div class="media-placeholder"><span>${p.visualLabel||'PROJECT MEDIA TO ADD'}</span></div>`;const gallery=p.gallery.length?`<section class="gallery-two">${p.gallery.map(([src,caption])=>`<figure><img src="${src}" alt="${caption}"><figcaption>${caption}</figcaption></figure>`).join('')}</section>`:'';const outcomeText=p.isDraft===false?emphasizeOutcome(p.outcome,p.outcomeHighlights):`PLACEHOLDER — ${p.outcome}`;root.innerHTML=`<section class="case-hero"><a class="back" href="../index.html#work">← All projects</a><p class="eyebrow" style="margin-top:72px">${p.tag}</p><h1>${p.title}</h1><div class="case-intro"><p class="summary">${p.short}</p><dl class="case-meta"><div><dt>Timeline</dt><dd>${p.year}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Toolkit</dt><dd>${p.tools}</dd></div><div><dt>Status</dt><dd>Case study draft</dd></div></dl></div></section><div class="case-media">${lead}</div><article class="case-body"><section class="case-block"><h2>01 / Problem</h2><div><h3>Defining the engineering question</h3><p>${p.problem}</p></div></section><section class="case-block"><h2>02 / Process</h2><div><h3>Moving from evidence to iteration</h3><p>${p.process}</p><ul>${p.decisions.map(d=>`<li>${d}</li>`).join('')}</ul></div></section><section class="case-block outcome-block"><h2>03 / Outcome</h2><div><p class="outcome-kicker">Verified result</p><h3>What the work delivered</h3><p class="outcome-result">${outcomeText}</p></div></section></article>${gallery}<a class="next-project" href="?project=${p.next}"><span>Next case study</span><span>↗</span></a>`}else if(root){root.innerHTML='<section class="case-hero"><a class="back" href="../index.html#work">← All projects</a><h1>Project not found.</h1></section>'}
-if(root&&p?.isDraft===false){const status=root.querySelector('.case-meta div:last-child dd'),nextLabel=root.querySelector('.next-project span:first-child');if(status)status.textContent=p.status||'Completed';if(nextLabel)nextLabel.textContent='Next Project'}
+if (root && p?.chapters) {
+  renderChapters(p);
+} else if(root&&p){document.title=`${p.title} — Ethan Descamps`;const lead=p.hero?`<img class="${p.imageFit==='contain'?'contain-media':(p.imageFit||'')}" src="${p.hero}" alt="${p.imageAlt||p.title}">`:`<div class="media-placeholder"><span>${p.visualLabel||'PROJECT MEDIA TO ADD'}</span></div>`;const gallery=p.gallery.length?`<section class="gallery-two">${p.gallery.map(([src,caption])=>`<figure><img src="${src}" alt="${caption}"><figcaption>${caption}</figcaption></figure>`).join('')}</section>`:'';const outcomeText=p.isDraft===false?emphasizeOutcome(p.outcome,p.outcomeHighlights):`PLACEHOLDER — ${p.outcome}`;root.innerHTML=`<section class="case-hero"><a class="back" href="../index.html#work">← All projects</a><p class="eyebrow" style="margin-top:72px">${p.tag}</p><h1>${p.title}</h1><div class="case-intro"><p class="summary">${p.short}</p><dl class="case-meta"><div><dt>Timeline</dt><dd>${p.year}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Toolkit</dt><dd>${p.tools}</dd></div><div><dt>Status</dt><dd>Case study draft</dd></div></dl></div></section><div class="case-media">${lead}</div><article class="case-body"><section class="case-block"><h2>01 / Problem</h2><div><h3>Defining the engineering question</h3><p>${p.problem}</p></div></section><section class="case-block"><h2>02 / Process</h2><div><h3>Moving from evidence to iteration</h3><p>${p.process}</p><ul>${p.decisions.map(d=>`<li>${d}</li>`).join('')}</ul></div></section><section class="case-block outcome-block"><h2>03 / Outcome</h2><div><p class="outcome-kicker">Verified result</p><h3>What the work delivered</h3><p class="outcome-result">${outcomeText}</p></div></section></article>${gallery}<a class="next-project" href="?project=${p.next}"><span>Next case study</span><span>↗</span></a>`}else if(root){root.innerHTML='<section class="case-hero"><a class="back" href="../index.html#work">← All projects</a><h1>Project not found.</h1></section>'}
+if(root&&p?.isDraft===false&&!p.chapters){const status=root.querySelector('.case-meta div:last-child dd'),nextLabel=root.querySelector('.next-project span:first-child');if(status)status.textContent=p.status||'Completed';if(nextLabel)nextLabel.textContent='Next Project'}
 if(root&&p?.story){const story=p.story.map(section=>`<section class="story-section"><div class="story-copy"><p class="eyebrow">${section.kicker}</p><h2>${section.title}</h2><p>${section.text}</p></div><div class="story-media">${section.media.map(([src,caption])=>`<figure><img src="${src}" alt="${caption}"><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>`).join('');root.querySelector('.gallery-two')?.remove();root.querySelector('.next-project').insertAdjacentHTML('beforebegin',`<section class="project-story"><div class="story-intro"><p class="eyebrow">Engineering process</p><h2>From front-wing loads to the chassis bulkhead.</h2></div>${story}</section>`)}
 if(root&&p?.outroMedia){root.querySelector('.next-project').insertAdjacentHTML('beforebegin',`<figure class="case-media closing-media"><img class="${p.imageFit||''}" src="${p.outroMedia.src}" alt="${p.outroMedia.alt}"></figure>`)}
 if(root&&p?.subprojects){root.querySelector('.next-project').insertAdjacentHTML('beforebegin',`<section class="subprojects"><p class="eyebrow">Course projects</p>${p.subprojects.map((s,i)=>`<article class="subproject"><div><span>${String(i+1).padStart(2,'0')}</span><h2>${s.title}</h2><p>${s.summary}</p><p class="callout">PLACEHOLDER — ${s.details}</p></div><img src="${s.image}" alt="${s.title} project"></article>`).join('')}</section>`)}
