@@ -6,8 +6,7 @@ window.PROJECTS = {
     tag: 'UC Berkeley · ME 102B · Fall 2026',
     short: 'Our team built a countertop prototype that dispenses pills from three canisters on a schedule. An infrared beam counts drops at the outlet.',
     year: 'Fall 2026',
-    role: 'Canister design, ESP32 integration and bench testing',
-    tools: 'Onshape · 3D printing · Arduino · Dual ESP32 controllers',
+    tools: 'Onshape · 3D printing · Soldering · Arduino · Dual ESP32 controllers',
     team: 'Team 19',
     collaborators: 'Adrita Chakraborty, Ramon Avila, Brayan Morataya Solares, Ethan Descamps and Caroline Johnson',
     status: 'Showcased at UC Berkeley',
@@ -16,7 +15,7 @@ window.PROJECTS = {
     imageAlt: 'Three black canisters on the pink prototype above the display and collection bowl',
     cardDetails: ['controls', 'feed-heads'],
     introduction: 'A motor can turn without a pill falling. Sometimes two fall at once. For Berkeley’s Mechatronics Design course, our team built a dispenser that checks for each drop at the funnel.',
-    contribution: 'I helped design the canister and feed mechanism, wired the infrared sensor and tested the two ESP32 boards together. I also traced a recurring jam warning to a faulty encoder connection.',
+    contribution: 'I worked on the dispenser from the first canister designs through testing the assembled prototype. I wired the infrared sensor, tested the two ESP32 boards together and traced a recurring jam warning to a faulty encoder connection.',
     awards: ['Design Innovation Award', 'Autodesk AI Integration Award'],
     courseUrl: 'https://edg.berkeley.edu/course/me102b/',
     chapters: [
@@ -428,7 +427,7 @@ function renderChapters(project) {
           <div class="study-figures pair">${pictures(result.images)}</div>
           <dl class="study-credits">
             <div><dt>${project.team}</dt><dd>${project.collaborators}</dd></div>
-            <div><dt>My role</dt><dd>${project.role}</dd></div>
+            ${project.role ? `<div><dt>My role</dt><dd>${project.role}</dd></div>` : ''}
             <div><dt>Tools</dt><dd>${project.tools}</dd></div>
           </dl>
         </div>
