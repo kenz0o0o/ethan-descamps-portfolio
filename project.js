@@ -15,69 +15,174 @@ window.PROJECTS = {
     imageAlt: 'Three black canisters on the pink prototype above the display and collection bowl',
     cardDetails: ['controls', 'feed-heads'],
     introduction: 'A motor can turn without a pill falling. Sometimes two fall at once. For Berkeley’s Mechatronics Design course, our team built a dispenser that checks for each drop at the funnel.',
-    contribution: 'I worked on the dispenser from the first canister designs through testing the assembled prototype. I wired the infrared sensor, tested the two ESP32 boards together and traced a recurring jam warning to a faulty encoder connection.',
+    contribution: 'I worked on the project from the first canister designs through the final demo. I wired the infrared sensor, integrated the two ESP32 boards and spent hours tracking a false jam down to a single motor connector.',
     awards: ['Design Innovation Award', 'Autodesk AI Integration Award'],
     courseUrl: 'https://edg.berkeley.edu/course/me102b/',
+    demo: {
+      file: 'dispenser-demo.mp4', poster: 'video-cover.webp', captions: 'demo-en.vtt', duration: '3:11',
+      title: 'The dispenser in action',
+      description: 'We run the dispenser manually, then set a schedule for two capsules. Watch the clock reach 2:56 PM and the counter register both drops.',
+      cues: [[0, 'How the mechanism works'], [36, 'Controls and display'], [60, 'Dispense on demand'], [98, 'Program a schedule'], [151, 'Watch the scheduled release']]
+    },
+    report: { file: 'final-report.pdf', pages: 128, size: '10.7 MB', guide: 'In the final report, pages 1–4 cover the design, 5–15 cover hardware and tests, and the firmware listings begin on page 17.' },
+    bill: {
+      file: 'bill-of-materials.pdf',
+      title: 'Bill of materials',
+      note: 'The parts list covers all three stations. We counted the fastener kit once. Filament, the clear deck, unpriced wiring and hardware, tax and shipping are outside this subtotal.',
+      // Each row contains a component group, what it includes, order costs and estimated costs in cents.
+      items: [
+        ['Motor drive', '3 gearmotors, 3 cables and 2 dual motor drivers', 15250, 0],
+        ['Shafts and bearings', 'Steel D-shaft stock and 6 flanged bearings', 6042, 0],
+        ['Controls', '2 ESP32 boards, TFT screen, knob and real-time clock', 2095, 6835],
+        ['Sensors', 'Infrared pair, 100 g load cell and HX711 amplifier', 1450, 1445],
+        ['Power', '12 V adapter', 0, 3000],
+        ['Fasteners', 'M3 screw and insert kit', 1398, 0]
+      ]
+    },
+    timeline: [
+      ['Sep–Oct', 'Early concepts', 'Compared a rotating selector with independent feed wheels.', 'concept'],
+      ['Nov 8', 'Hand tests', 'Found capsules catching under the cover and tablets sharing a pocket.', 'mechanism'],
+      ['Nov 25', 'Powered trials', 'Tested forward steps and short reversals on the first motor.', 'drive'],
+      ['Dec 1–5', 'Integration', 'Switched to optical counting and wired all three motors.', 'sensing'],
+      ['Dec 6', 'False jam', 'Traced a missing encoder signal to the motor connector.', 'electronics'],
+      ['Dec 7', 'Showcase', 'Demonstrated the prototype at Jacobs Hall and won two awards.', 'showcase'],
+      ['Dec 10', 'Final revision', 'Changed the third wheel’s step size to 75°. See it in the full demo.', 'demo']
+    ],
     chapters: [
       {
-        id: 'concept', label: 'Early design', title: 'Six compartments and a rotating gate',
+        id: 'concept', nav: 'Concept', label: 'Early design', title: 'From six compartments to three independent drives',
         paragraphs: [
-          'We wanted someone who takes several vitamins at different times to be able to fill the dispenser in bulk and set a schedule for each type. Our first sketch put six compartments above a single rotating plate. A gate beneath the plate would release one piece into a tray.',
-          'The tricky part was separating one piece from the pile. We moved to individual feed wheels so we could change the pocket shape and rotation for each canister. The showcase prototype had three independently driven canisters feeding one funnel.'
+          'We wanted someone to be able to fill the dispenser in bulk and set a different schedule for each type of vitamin. One of our first sketches put six compartments above a rotating plate. A gate below the plate would release one piece into a tray.',
+          'The difficult part was getting exactly one piece out of a pile. We explored giving each canister its own wheel, so we could change one pocket shape without redesigning the whole selector. I also explored a brush that would sweep loose pieces off the top of the wheel.',
+          'The prototype we took to Jacobs Hall had three removable canisters. Each had its own motor, but all three chutes led into one funnel.'
         ],
+        layout: 'mosaic',
         figures: [
-          ['sketch', 'Our first sketch split storage, selection and release into three layers.', 582, 672],
-          ['rotary-concept', 'The October CAD concept used a single selector under six compartments.', 410, 592]
+          ['sketch', 'The first sketch separated storage, selection and release.', 582, 672],
+          ['rotary-concept', 'An early selector beneath six compartments.', 410, 592],
+          ['six-canisters', 'An October layout with six independent modules.', 1050, 875],
+          ['brush-proposal', 'A brush concept for sweeping excess pieces away from the cover.', 1260, 1032]
         ]
       },
       {
-        id: 'mechanism', label: 'Mechanical design', title: 'A capsule could jam where two tablets fit',
+        id: 'mechanism', nav: 'Feed wheels', label: 'Mechanical design', title: 'A capsule could jam where two tablets fit',
         paragraphs: [
-          'In hand tests, a long capsule could lie across a slot and catch on the cover. Two smaller tablets could fit in that same opening.',
-          'I tried a brush to sweep excess pieces away from the cover. We also compared round holes, open notches and elongated slots. For a 21.75 mm capsule, we modeled a 22.75 mm slot. Tilting the disc 50° let loose pieces fall back as a filled pocket rose.',
-          'A pair of identical 14-tooth gears put the motor below the shaft, leaving the chute clear. We tested different rotation angles and settled on 30° increments for the showcase. Even then, one move could release two pieces or none at all.'
+          'On November 8, we turned the wheel by hand and watched how the samples sat. A long capsule could lie across a slot, stick out and catch on the cover. Two small tablets could sit side by side in that same opening. Changing motor speed alone couldn’t fix either fit problem.',
+          'We compared three pocket shapes. For a 21.75 × 7.75 mm capsule, we modeled a 22.75 × 8.55 mm slot. That left 1.00 mm along the length and 0.80 mm across the width. A 50° tilt helped loose pieces fall back into the canister as a filled pocket rose.'
         ],
+        table: {
+          title: 'Pocket options for a 60 mm disc',
+          headings: ['Geometry', 'Openings', 'Pitch', 'Depth'],
+          rows: [['Round hole', '8', '45°', '2.40 mm'], ['Open notch', '8', '45°', '2.83 mm'], ['Oblong slot', '4', '90°', '4.21 mm']]
+        },
         layout: 'stack',
         figures: [
-          ['wheel-test', 'Looking into the first slotted wheel during our November hand test.', 1492, 422],
-          ['disc-variants', 'Three pocket geometries on 60 mm discs for different tablet and capsule shapes.', 1900, 656],
-          ['exploded-drive', 'The 1:1 drive, two flanged bearings and the shaft that carries the disc.', 1900, 805]
+          ['wheel-test', 'The same wheel during the hand test, empty and loaded.', 1492, 422],
+          ['disc-variants', 'Round holes, open notches and oblong slots. The CAD options let us compare how each shape would sit.', 1900, 656]
         ]
       },
       {
-        id: 'electronics', label: 'Circuit debugging', title: 'The wheel turned. The screen said JAM.',
+        id: 'drive', nav: 'Drive', label: 'Drive design', title: 'How far should the wheel turn?',
         paragraphs: [
-          'One ESP32 ran the display, clock and sensors. The other drove the three motors and read their encoders. Each motor added six leads. With two breadboards inside the base, tracing a single signal was one of the hardest parts of the build.',
-          'I could see the third wheel turning, but its encoder reported zero counts. I swapped the connections for motors two and three. The fault followed the motor to the other channel. I replaced the connector, and the encoder signal came back. We kept the stall protection in place.',
-          'I used AI to help interpret the fault logs and plan the electrical checks. A wire-by-wire diagram let me match each signal to a breadboard position and test those ideas on the hardware.'
+          'I tried short 15° reversals to loosen pieces and longer 60° advances to move them toward the outlet. In one test, the encoder tracked a full 60° move in 12.2 seconds. The harder question was what would happen with a loaded wheel.',
+          'At a 25 mm radius, a 30° step moves a pocket 13.1 mm along the rim. An eight-pocket wheel has a new opening every 45°. Depending on where a piece started, the same step could advance an empty pocket, release a capsule or let two tablets through.',
+          'We used 30° steps at the showcase and checked the outlet after each move. The final firmware revision on December 10 changed canister three to 75° and kept the others at 30°. At 2:42 in the video, the display shows that later 75° setting during the second release.'
         ],
+        more: {
+          title: 'Motor sizing and bearing loads',
+          text: 'For a 0.20 kg load at a 30 mm radius, we assumed a friction coefficient of 0.25 and added 0.025 N·m for feed contact and bearing drag. With a factor of two, the disc needed an estimated 0.0794 N·m. At 80% gear efficiency the motor needed 0.0993 N·m. The gearbox’s 0.245 N·m instantaneous limit was 2.47 times that estimate. Loaded starting torque and printed gear wear still needed testing.',
+          figures: [['shaft-loads', 'The estimated 10.1 N gear load produced bearing reactions of 8.8 N and 18.9 N.', 1650, 298]]
+        },
+        layout: 'drive',
         figures: [
-          ['electronics', 'Inside the base, with the deck lifted to trace the motor leads.', 1005, 1340],
-          ['wiring', 'The wiring map we used to follow individual signals across both boards.', 3038, 3600]
+          ['exploded-drive', 'Two flanged bearings support a 6.35 mm D-shaft. A 0.6 mm shim keeps the disc clear of the front bearing.', 1900, 805],
+          ['gear-pair', 'Two 14-tooth PETG gears move the motor below the shaft and keep the chute clear. We added 0.15 mm to the nominal 21 mm shaft spacing for the printed gears.', 900, 783]
         ]
       },
       {
-        id: 'sensing', label: 'Sensor testing', title: 'Counting at the funnel',
+        id: 'sensing', nav: 'Sensors', label: 'Sensor testing', title: 'When the scale stopped working',
         paragraphs: [
-          'We planned to weigh each drop. Our first load cell failed and the replacement drifted. In two bench tests, the same 5.30 g reference registered 8.83 g and 7.94 g. We couldn’t trust that reading to distinguish a single tablet from an empty bowl.',
-          'We made our backup infrared beam the primary counter. I wired the sensor across the shared outlet and worked on lowering the beam so smaller pieces would cross it. We kept the load cell for detecting changes in bowl weight and triggering pickup reminders.'
+          'Our original plan was to weigh the bowl after every drop. Then the first load cell failed. We replaced it and tried the same 5.30 g reference twice. The reading changed even when the bowl was empty.',
+          'We made our backup infrared break-beam sensor the primary counter. I wired the emitter and receiver across the shared outlet. In the revised mount, the beam sat 4.2 mm above the floor, just 0.33 mm above the center of a capsule lying flat.',
+          'The scale still had a useful job. A sustained decrease in bowl weight could silence a pickup reminder. We could detect a weight change without needing to resolve one small tablet.'
         ],
+        table: {
+          title: 'Bench test with a 5.30 g reference',
+          headings: ['Trial', 'Empty drift', 'Reading', 'Error'],
+          rows: [['1', '0.09 g in 15 s', '8.83 g', '+66.6%'], ['2', '0.14 g in 10 s', '7.94 g', '+49.8%']]
+        },
         layout: 'stack',
         figures: [
-          ['sensor', 'The emitter and receiver face each other across the narrowest part of the funnel.', 1950, 1084]
+          ['sensor', 'All three chutes meet above the bowl. A falling piece blocks the beam between the opposed sensor mounts.', 1950, 1084]
         ]
       },
       {
-        id: 'testing', label: 'System integration', title: 'One motor at a time',
+        id: 'wiring', nav: 'Wiring', label: 'Electrical integration', title: 'Eighteen motor leads, two breadboards',
         paragraphs: [
-          'Using the dial and two buttons, a user can set the days, time and quantity for each canister or dispense on demand. We ran the motors in sequence so the controller could associate each beam crossing with the active canister.',
-          'After each move, the controller waits two seconds for a drop. It limits retries after a miss and stops if it counts an extra piece. We saw two distinct crossings in one powered move. Pieces that travel together can still look like a single drop.',
-          'All 568 simulated software checks passed across the firmware versions. On the bench we verified individual drops and fault responses. We didn’t measure a full-canister success rate. My next test would compare the count in the bowl with the sensor count at three fill levels for each shape.'
+          'The first ESP32 handled the clock, screen, controls and sensors. The second drove three motors and tracked their encoders. We connected the boards over a serial link. That allowed the screen to update while the motor controller kept checking wheel position.',
+          'Each motor added six wires. Two carried motor power, two powered the encoder and two carried its signals. On top of that, two motor drivers shared direction and standby signals. Even the same pin number meant different things on the two boards.',
+          'With the deck installed, I could reach the boards through the sides, but I couldn’t follow a wire by sight. I used a drawing labeled down to the breadboard holes to trace each signal from the motor plug to the controller.'
         ],
+        more: {
+          title: 'See the two-board circuit diagram',
+          text: 'The shared 12 V supply powered the motor drivers. A step-down regulator supplied 5 V to the boards and display. Pin 21 read the beam on the display board and controlled standby on the motor board.',
+          figures: [['circuit', 'The two ESP32 boards communicate at 115,200 baud. The labels on each board refer to its own pins.', 1820, 1175]]
+        },
+        figures: [
+          ['electronics', 'Lifting the deck exposed the crowded wiring inside the base.', 1005, 1340],
+          ['wiring', 'The wiring map I used to trace a signal across the two breadboards.', 3038, 3600]
+        ]
+      },
+      {
+        id: 'electronics', nav: 'False jam', label: 'December 6 · Circuit debugging', title: 'The wheel turned. The screen said JAM.',
+        paragraphs: [
+          'The day before the showcase, I spent hours debugging one of our biggest problems. I could see the third wheel turn, yet the controller kept shutting it down. Its fault log showed zero encoder counts. After 750 milliseconds without a pulse, the controller treated the wheel as stalled.',
+          'I initially suspected the circuit or the code. I used AI to help interpret the logs and plan the electrical checks. The most useful test was swapping the connections for motors two and three. That let me change one variable at a time while keeping the program and jam threshold fixed.',
+          'The fault followed motor three to the working channel. I traced it to the connector on the motor itself. Replacing that connector restored the encoder signal. The circuit was sound, and we kept the original stall protection in place.'
+        ],
+        diagnostic: {
+          title: 'The swap test',
+          trials: [
+            ['Motor 3', 'Channel 3', 'Wheel turned, zero counts'],
+            ['Motor 2', 'Channel 3', 'Encoder signal present'],
+            ['Motor 3', 'Channel 2', 'Same false jam']
+          ],
+          result: 'After the connector swap', outcome: 'The encoder pulses returned and the false jam cleared.'
+        }
+      },
+      {
+        id: 'testing', nav: 'Controls', label: 'System integration', title: 'One motor at a time',
+        paragraphs: [
+          'The dial and two buttons let a user choose the days, time and quantity for each canister. The controller stores up to 12 schedule entries per canister, with one to six pieces per entry. Both manual and scheduled runs use the same sequence. Only one motor runs at a time so each beam crossing belongs to a known canister.',
+          'The encoder tracks wheel travel while the beam counts what passes through the funnel. The controller watches for two more seconds after each move. If nothing drops, it can retry up to eight moves or 60 seconds per piece. An extra crossing stops the run.',
+          'In a hand test, one drop registered once with zero glitches. We also saw two crossings in a single powered move. Two pieces can still look like one if they pass together. The sensor needs five milliseconds of clear beam to separate them.'
+        ],
+        more: {
+          title: 'See the control sequence',
+          text: 'The controller advances from dispensing to checking the drop. It can request another move, hand off to the next canister or wait for pickup. A stop request or a fault interrupts the cycle.',
+          figures: [['states', 'The state diagram separates a motor move, a confirmed drop and a completed pickup.', 2048, 1479]]
+        },
         figures: [
           ['feed-heads', 'With two hoppers removed, the samples are visible in the wheel pockets.', 990, 1320],
-          ['bench', 'The clock, controls and collection bowl on our assembled prototype.', 990, 1320]
+          ['bench', 'The assembled prototype with the clock, controls and removable collection bowl.', 990, 1320]
         ]
+      },
+      {
+        id: 'validation', nav: 'Testing', label: 'Validation', title: 'What the tests established',
+        paragraphs: [
+          'All 568 simulated checks passed across four firmware test sets. These covered decisions such as when to retry a missed drop and how to respond to a blocked motor.',
+          'On the bench we verified individual drops, scheduled releases and fault responses. We didn’t measure a full-canister success rate. My next test would compare the sensor count with the number in the bowl at full, half-full and nearly empty levels for each shape, logging misses, doubles and jams separately.'
+        ],
+        table: {
+          title: 'Software checks across revisions',
+          headings: ['Test set', 'Coverage', 'Passed'],
+          rows: [
+            ['Beam only', 'Schedules, paired drops and retries', '183 / 183'],
+            ['Earlier settings', 'Arming and delayed starts', '151 / 151'],
+            ['Scale enabled', 'Drift and missing samples', '136 / 136'],
+            ['Motor board', 'Travel, commands and stalls', '98 / 98']
+          ]
+        }
       }
     ],
     showcase: {
@@ -381,6 +486,98 @@ function renderChapters(project) {
     </figure>`;
   }).join('');
 
+  const { demo, report, bill, timeline } = project;
+  const clock = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  const dollar = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+  const money = cents => dollar.format(cents / 100);
+  const orders = bill?.items.reduce((sum, item) => sum + item[2], 0);
+  const estimates = bill?.items.reduce((sum, item) => sum + item[3], 0);
+  const table = data => `
+    <table class="study-table">
+      <caption>${data.title}</caption>
+      <thead><tr>${data.headings.map(heading => `<th scope="col">${heading}</th>`).join('')}</tr></thead>
+      <tbody>${data.rows.map(([heading, ...cells]) => `<tr>
+        <th scope="row">${heading}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}
+      </tr>`).join('')}</tbody>
+    </table>`;
+  const resources = report ? `<a class="report-link" href="${media}${report.file}" target="_blank" rel="noopener">Final report <span>PDF · ${report.pages} pages · ${report.size}</span></a>` : '';
+  const demoSection = demo ? `
+    <section class="study-section study-demo" id="demo" aria-labelledby="demo-title">
+      <div class="study-text">
+        <p class="study-label">Full demonstration · ${demo.duration}</p>
+        <h2 id="demo-title">${demo.title}</h2>
+        <p>${demo.description}</p>
+        <div class="demo-cues" role="group" aria-label="Play video from">
+          ${demo.cues.map(([time, label]) => `<button type="button" data-start="${time}" aria-controls="study-video">
+            <span>${clock(time)}</span>${label}
+          </button>`).join('')}
+        </div>
+      </div>
+      <figure>
+        <video id="study-video" controls playsinline preload="metadata" poster="${media}${demo.poster}" width="960" height="540" aria-label="${project.title} demonstration">
+          <source src="${media}${demo.file}" type="video/mp4">
+          <track kind="captions" src="${media}${demo.captions}" srclang="en" label="English">
+        </video>
+        <figcaption>English captions available. <a href="${media}${demo.file}" target="_blank" rel="noopener">Open the full video</a></figcaption>
+      </figure>
+    </section>` : '';
+  const timelineSection = timeline ? `
+    <section class="study-section build-timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="study-text"><p class="study-label">${project.year}</p><h2 id="timeline-title">Build timeline</h2></div>
+      <ol>${timeline.map(([date, name, summary, target]) => `
+        <li><a href="#${target}"><span class="study-label">${date}</span><strong>${name}</strong><span>${summary}</span></a></li>`).join('')}
+      </ol>
+    </section>` : '';
+  const costSection = bill ? `
+    <section class="study-section study-costs" id="materials" aria-labelledby="materials-title">
+      <div class="study-text">
+        <p class="study-label">Project documentation</p>
+        <h2 id="materials-title">${bill.title}</h2>
+        <p>${bill.note}</p>
+        <div class="study-documents">
+          <a class="report-link" href="${media}${bill.file}" target="_blank" rel="noopener">Full parts list <span>PDF · 2 pages</span></a>
+          ${resources}
+        </div>
+        ${report?.guide ? `<p class="study-guide">${report.guide}</p>` : ''}
+      </div>
+      <div>
+        ${table({
+          title: 'Cost by subsystem',
+          headings: ['Components', 'Orders', 'Estimates'],
+          rows: bill.items.map(([group, parts, actual, estimate]) => [
+            `${group}<span>${parts}</span>`, actual ? money(actual) : '—', estimate ? money(estimate) : '—'
+          ]).concat([['Subtotal', money(orders), money(estimates)]])
+        })}
+        <p class="parts-total">Partial cost of priced items <strong>${money(orders + estimates)}</strong></p>
+      </div>
+    </section>` : '';
+  const diagnosis = data => `
+    <div class="study-diagnosis">
+      <h3>${data.title}</h3>
+      <ol>${data.trials.map(([motor, channel, observation]) => `<li>
+        <strong>${motor} <span aria-hidden="true">→</span> ${channel}</strong>
+        <span>${observation}</span>
+      </li>`).join('')}</ol>
+      <p><strong>${data.result}</strong>${data.outcome}</p>
+    </div>`;
+  const chapterSection = chapter => `
+    <section class="study-section${chapter.diagnostic ? ' connector-test' : ''}" id="${chapter.id}">
+      <div class="study-text">
+        <p class="study-label">${chapter.label}</p>
+        <h2>${chapter.title}</h2>
+        ${chapter.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
+        ${chapter.table && chapter.figures ? table(chapter.table) : ''}
+        ${chapter.more ? `<details>
+          <summary>${chapter.more.title}</summary>
+          <p>${chapter.more.text}</p>
+          ${pictures(chapter.more.figures)}
+        </details>` : ''}
+      </div>
+      ${chapter.figures ? `<div class="study-figures ${chapter.layout || 'pair'}">${pictures(chapter.figures)}</div>` : ''}
+      ${chapter.diagnostic ? diagnosis(chapter.diagnostic) : ''}
+      ${chapter.table && !chapter.figures ? table(chapter.table) : ''}
+    </section>`;
+
   document.title = project.title + ' — Ethan Descamps';
   document.querySelector('meta[name="description"]').content = project.short;
   root.classList.add('study');
@@ -393,6 +590,10 @@ function renderChapters(project) {
           <h1>${project.title}</h1>
           <p class="study-intro">${project.introduction}</p>
           <p class="study-role">${project.contribution}</p>
+          <div class="study-actions">
+            ${demo ? `<a href="#demo"><span aria-hidden="true">▶</span> Watch demo · ${demo.duration}</a>` : ''}
+            ${report ? `<a href="${media}${report.file}" target="_blank" rel="noopener">Final report <span aria-hidden="true">↗</span></a>` : ''}
+          </div>
           <a class="study-recognition" href="#showcase">
             <span class="study-label">${project.team} · Showcase awards</span>
             <ul>${awardList}</ul>
@@ -403,18 +604,16 @@ function renderChapters(project) {
         </figure>
       </header>
       <nav class="study-nav" aria-label="Case study sections">
-        ${project.chapters.map(chapter => `<a href="#${chapter.id}">${chapter.label}</a>`).join('')}
+        ${demo ? '<a href="#demo">Demo</a>' : ''}
+        ${timeline ? '<a href="#timeline">Timeline</a>' : ''}
+        ${project.chapters.map(chapter => `<a href="#${chapter.id}">${chapter.nav || chapter.label}</a>`).join('')}
+        ${bill ? '<a href="#materials">Bill of materials</a>' : ''}
         <a href="#showcase">Showcase</a>
       </nav>
-      ${project.chapters.map(chapter => `
-        <section class="study-section" id="${chapter.id}">
-          <div class="study-text">
-            <p class="study-label">${chapter.label}</p>
-            <h2>${chapter.title}</h2>
-            ${chapter.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
-          </div>
-          <div class="study-figures ${chapter.layout || 'pair'}">${pictures(chapter.figures)}</div>
-        </section>`).join('')}
+      ${demoSection}
+      ${timelineSection}
+      ${project.chapters.map(chapterSection).join('')}
+      ${costSection}
       <section id="showcase" class="study-showcase">
         <div class="study-section">
           <div class="study-text">
@@ -441,6 +640,27 @@ function renderChapters(project) {
       <img alt="">
       <div><p></p><a target="_blank" rel="noopener">Open full size</a></div>
     </dialog>`;
+  const video = root.querySelector('#study-video');
+  if (video) {
+    const cues = [...root.querySelectorAll('.demo-cues button')];
+    const highlight = () => {
+      const active = cues.filter(cue => Number(cue.dataset.start) <= video.currentTime).pop();
+      for (const cue of cues) {
+        if (cue === active) cue.setAttribute('aria-current', 'true');
+        else cue.removeAttribute('aria-current');
+      }
+    };
+    video.addEventListener('timeupdate', highlight);
+    for (const cue of cues) {
+      cue.addEventListener('click', () => {
+        video.currentTime = Number(cue.dataset.start);
+        video.play().catch(() => video.focus());
+        if (video.getBoundingClientRect().bottom > window.innerHeight || video.getBoundingClientRect().top < 0) {
+          video.scrollIntoView({ block: 'center' });
+        }
+      });
+    }
+  }
   const viewer = root.querySelector('.study-viewer');
   if (typeof viewer.showModal !== 'function') return;
   root.addEventListener('click', event => {

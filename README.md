@@ -22,3 +22,9 @@ No build step is required. The entry point is `index.html`.
 4. For a chapter layout, edit the introduction, contribution, awards, `chapters` and `showcase` in the same entry. Each figure lists its WebP filename without the extension, caption, pixel width, pixel height and optional source link. Keep those photos and the two `cardDetails` images in the hero folder.
 5. Save and refresh. The card, index, total, case study and next links update together. New projects appear last unless you add their key to `projectOrder` in the position you want. The first project gets the large card. No HTML edits or manual `next` links are needed.
 
+### Edit the Automatic Pill Dispenser
+
+The first record in `project.js` contains the timeline, chapters, report, parts costs and video settings. Its files live in `site-media/pill-dispenser/`. The demo’s chapter times are seconds from the start. Keep the English captions in sync when replacing the video. The cost columns use cents and add up automatically. The two-page parts list comes from pages 5–6 of the final report.
+
+The simple local Python server plays the video from the beginning. To test chapter jumps, use a server with HTTP range support, such as GitHub Pages.
+
