@@ -119,6 +119,7 @@ window.PROJECTS = {
         },
         layout: 'stack',
         figures: [
+          ['sim-replay-v2-iron', 'One V2 inclined-pocket-disc simulation replay with an iron tablet; three successful dispense commands in this example.', 1768, 1142],
           ['wheel-test', 'The same wheel during the hand test, empty and loaded.', 1492, 422],
           ['disc-variants', 'Round holes, open notches and oblong slots. The CAD options let us compare how each shape would sit.', 1900, 656]
         ]
@@ -518,7 +519,7 @@ function renderChapters(project) {
   const result = project.showcase;
   const awardList = project.awards.map(award => `<li>${award}</li>`).join('');
   const pictures = (entries) => entries.map(([file, caption, width, height, source]) => {
-    const url = media + file + '.webp';
+    const url = media + file + (file === 'sim-replay-v2-iron' ? '.png' : '.webp');
     const credit = source ? ` <a href="${source}">Photo source</a>` : '';
     return `<figure>
       <a class="study-picture picture-${file}" href="${url}" aria-label="Enlarge image. ${caption}">
