@@ -24,7 +24,7 @@ window.PROJECTS = {
       description: 'We run the dispenser manually, then set a schedule for two capsules. Watch the clock reach 2:56 PM and the counter register both drops.',
       cues: [[0, 'How the mechanism works'], [36, 'Controls and display'], [60, 'Dispense on demand'], [98, 'Program a schedule'], [151, 'Watch the scheduled release']]
     },
-    report: { file: 'final-report.pdf', pages: 128, size: '10.7 MB', guide: 'In the final report, pages 1–4 cover the design, 5–15 cover hardware and tests, and the firmware listings begin on page 17.' },
+    report: { file: 'ME102B_Group19_final_report_overleaf.pdf', pages: 89, size: '3.2 MB', guide: 'The full Overleaf report documents the design and work behind the dispenser.' },
     bill: {
       file: 'bill-of-materials.pdf',
       title: 'Bill of materials',
